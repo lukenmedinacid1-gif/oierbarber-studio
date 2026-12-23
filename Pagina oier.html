@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARBER STUDIO — Barbería y peluquería · Solo sábados</title>
+<meta name="description" content="Barber Studio. Cortes clásicos, degradados y arreglo de barba. Reserva tu sábado online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;
+  --bg-elev:#101010;
+  --bg-card:#141414;
+  --line:rgba(201,162,39,.22);
+  --gold:#c9a227;
+  --gold-soft:#e2c15c;
+  --text:#f4f1ea;
+  --muted:#9b958a;
+  --green:#35c46a;
+  --red:#e05252;
+  --orange:#e0a23a;
+  --radius:14px;
+  --max:1120px;
+  --font-head:'Playfair Display',Georgia,serif;
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--font-body);
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(900px 520px at 82% -8%,rgba(201,162,39,.13),transparent 62%),
+    radial-gradient(720px 420px at 0% 32%,rgba(201,162,39,.06),transparent 62%);
+}
+body.admin-open{overflow:hidden}
+a{color:inherit}
+button,input,select{font-family:inherit}
+::selection{background:rgba(201,162,39,.35);color:#fff}
+
+.site-header{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;
+  justify-content:space-between;gap:18px;padding:14px clamp(18px,4vw,48px);
+  background:rgba(8,8,8,.84);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--text);flex-shrink:0}
+.brand-mark{
+  width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);
+  color:var(--gold);font-family:var(--font-head);font-weight:700;letter-spacing:.05em;
+  border-radius:8px;background:linear-gradient(145deg,rgba(201,162,39,.14),transparent);
+}
+.brand-text{font-family:var(--font-head);font-size:1.12rem;letter-spacing:.08em;white-space:nowrap}
+.brand-text em{color:var(--gold);font-style:normal}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{
+  color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.04em;
+  transition:color .2s;white-space:nowrap;
+}
+.nav a:hover{color:var(--gold-soft)}
+.nav-cta{color:var(--gold)!important;border-bottom:1px solid var(--gold);padding-bottom:2px}
+.nav-admin{font-size:.76rem;opacity:.5}
+.menu-toggle{
+  display:none;background:none;border:1px solid var(--line);color:var(--gold);
+  border-radius:8px;width:40px;height:40px;cursor:pointer;font-size:1.1rem;
+}
+
+.hero{
+  min-height:82vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  padding:clamp(64px,10vw,124px) clamp(18px,4vw,48px);
+}
+.hero::after{
+  content:'';position:absolute;right:-12%;top:8%;width:540px;height:540px;
+  border:1px solid var(--line);border-radius:50%;opacity:.5;pointer-events:none;
+}
+.hero-inner{max-width:780px;position:relative;z-index:1}
+.eyebrow{
+  color:var(--gold);text-transform:uppercase;letter-spacing:.22em;
+  font-size:.72rem;margin-bottom:14px;
+}
+h1{
+  font-family:var(--font-head);font-size:clamp(2.7rem,7vw,5.4rem);
+  line-height:1.02;font-weight:700;letter-spacing:-.02em;
+}
+h1 span{color:var(--gold);font-style:italic}
+.lead{
+  color:var(--muted);font-size:clamp(1rem,2vw,1.18rem);
+  max-width:570px;margin:22px 0 32px;
+}
+.hero-inner>*{animation:rise .7s ease both}
+.hero-inner>*:nth-child(2){animation-delay:.06s}
+.hero-inner>*:nth-child(3){animation-delay:.12s}
+.hero-inner>*:nth-child(4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 26px;border-radius:999px;border:1px solid transparent;
+  font-weight:600;font-size:.92rem;letter-spacing:.03em;text-decoration:none;
+  cursor:pointer;transition:transform .18s,background .2s,border-color .2s,color .2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#0a0a0a}
+.btn-gold:hover{background:var(--gold-soft)}
+.btn-outline{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-soft)}
+.btn-ghost{
+  background:transparent;border-color:var(--line);color:var(--muted);
+  padding:8px 14px;font-size:.8rem;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+.btn-full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.section{max-width:var(--max);margin:0 auto;padding:clamp(60px,9vw,100px) clamp(18px,4vw,48px)}
+.section-head{margin-bottom:38px}
+h2{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+h3{font-family:var(--font-head);font-size:1.25rem;margin-bottom:8px}
+.muted{color:var(--muted)}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.service-card{
+  background:linear-gradient(160deg,var(--bg-card),#0d0d0d);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:10px;
+  transition:border-color .25s,transform .25s;
+}
+.service-card:hover{border-color:rgba(201,162,39,.55);transform:translateY(-4px)}
+.service-top{display:flex;justify-content:space-between;align-items:center}
+.service-index{color:var(--gold);font-size:.75rem;letter-spacing:.2em}
+.service-price{font-family:var(--font-head);font-size:1.5rem;color:var(--gold-soft)}
+.service-card p{color:var(--muted);font-size:.92rem;flex:1}
+
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.about-stats{display:grid;gap:14px}
+.about-stats div{border-left:2px solid var(--gold);padding:10px 16px;background:rgba(201,162,39,.04)}
+.about-stats strong{display:block;font-family:var(--font-head);font-size:1.8rem;color:var(--gold-soft)}
+.about-stats span{color:var(--muted);font-size:.85rem}
+
+.hours-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+.hours-grid div{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--bg-card);}
+.hours-grid span{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;}
+.hours-grid strong{font-family:var(--font-head);font-size:1.6rem;color:var(--gold-soft)}
+.note{color:var(--muted);font-size:.85rem}
+
+.booking-layout{
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  max-width:760px;
+}
+.booking-layout>div{
+  background:var(--bg-card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;width:100%;
+}
+.booking-layout h3{display:flex;align-items:center;gap:8px}
+
+.saturdays{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.sat-card{
+  flex:0 0 auto;width:96px;background:#0b0b0b;border:1px solid var(--line);
+  border-radius:12px;padding:12px 10px;color:var(--text);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .2s;
+}
+.sat-card:hover{border-color:var(--gold)}
+.sat-card.selected{
+  border-color:var(--gold);background:rgba(201,162,39,.12);
+  box-shadow:0 0 0 1px var(--gold) inset;
+}
+.sat-card.full{opacity:.45;cursor:not-allowed}
+.sat-day{font-family:var(--font-head);font-size:1.7rem;line-height:1}
+.sat-month{text-transform:uppercase;font-size:.68rem;letter-spacing:.14em;color:var(--muted)}
+.sat-status{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;color:var(--green)}
+.sat-card.full .sat-status{color:var(--red)}
+
+.slots{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(84px, 1fr));
+  gap:10px;
+}
+.slot{
+  padding:11px 6px;border-radius:9px;border:1px solid;background:transparent;
+  font-size:.88rem;font-weight:600;cursor:pointer;transition:all .18s;text-align:center;
+}
+.slot.available{border-color:rgba(53,196,106,.55);color:var(--green);background:rgba(53,196,106,.08)}
+.slot.available:hover{background:rgba(53,196,106,.18);transform:translateY(-1px)}
+.slot.occupied{
+  border-color:rgba(224,82,82,.5);color:var(--red);background:rgba(224,82,82,.08);
+  cursor:not-allowed;text-decoration:line-through;opacity:.8;
+}
+.slot.past{border-color:#333;color:#666;cursor:not-allowed}
+.slot.selected{
+  border-color:var(--gold);background:rgba(201,162,39,.18);color:var(--gold-soft);
+  box-shadow:0 0 0 1px var(--gold) inset;
+}
+.slot-legend{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin-bottom:12px;align-items:center;flex-wrap:wrap;}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.dot.green{background:var(--green)}
+.dot.red{background:var(--red)}
+
+.booking-form label,#adminGate label,.admin-date-bar label{
+  display:block;font-size:.78rem;color:var(--muted);letter-spacing:.04em;margin-bottom:14px;
+}
+input,select{
+  width:100%;margin-top:6px;padding:11px 12px;background:#0a0a0a;
+  border:1px solid var(--line);border-radius:9px;color:var(--text);
+  font-size:.92rem;outline:none;transition:border-color .2s;
+}
+input:focus,select:focus{border-color:var(--gold)}
+.selected-summary{
+  font-size:.86rem;color:var(--gold-soft);background:rgba(201,162,39,.07);
+  border:1px solid var(--line);padding:10px 14px;border-radius:8px;margin-bottom:16px;
+}
+.form-msg{min-height:20px;font-size:.82rem;margin-top:10px}
+.form-msg.error{color:var(--red)}
+.form-msg.ok{color:var(--green)}
+.confirmation{text-align:center;padding:10px 0}
+.conf-icon{
+  width:54px;height:54px;margin:0 auto 14px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(53,196,106,.12);
+  border:1px solid rgba(53,196,106,.4);color:var(--green);font-size:1.5rem;
+}
+.confirmation h3{color:var(--gold-soft)}
+.confirmation p{color:var(--muted);font-size:.9rem;margin:6px 0}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.contact-card{
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;background:var(--bg-card);display:grid;gap:16px;
+}
+.contact-card p{display:flex;flex-direction:column;gap:2px}
+.contact-card span{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;}
+.contact-card strong,.contact-card a{color:var(--text);text-decoration:none;font-weight:500}
+.contact-card a:hover{color:var(--gold-soft)}
+
+.site-footer{
+  border-top:1px solid var(--line);padding:24px clamp(18px,4vw,48px);
+  display:flex;justify-content:space-between;gap:12px;color:var(--muted);
+  font-size:.78rem;flex-wrap:wrap;
+}
+
+.admin-overlay{position:fixed;inset:0;z-index:100;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);overflow-y:auto;padding:24px;}
+.admin-panel{
+  max-width:1050px;margin:0 auto;background:var(--bg-elev);
+  border:1px solid var(--line);border-radius:18px;
+  padding:clamp(22px,4vw,36px);position:relative;
+}
+.admin-close{
+  position:absolute;top:14px;right:14px;background:none;
+  border:1px solid var(--line);color:var(--muted);
+  width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;
+}
+.admin-close:hover{border-color:var(--gold);color:var(--gold)}
+#adminGate{max-width:380px;margin:40px auto;text-align:center}
+#adminGate h2{margin-bottom:18px}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;}
+.admin-date-bar{max-width:280px;margin-bottom:14px}
+.admin-slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:7px;margin-bottom:26px;}
+.admin-slot{padding:8px 6px;border-radius:8px;border:1px solid;font-size:.75rem;font-weight:600;cursor:pointer;background:transparent;}
+.admin-slot.free{border-color:rgba(53,196,106,.5);color:var(--green);background:rgba(53,196,106,.06)}
+.admin-slot.free:hover{background:rgba(53,196,106,.16)}
+.admin-slot.taken{border-color:rgba(224,82,82,.45);color:var(--red);background:rgba(224,82,82,.07);cursor:not-allowed}
+.admin-slot.blocked{border-color:rgba(224,162,58,.6);color:var(--orange);background:rgba(224,162,58,.1)}
+.admin-slot.blocked:hover{background:rgba(224,162,58,.2)}
+.admin-slot-legend{grid-column:1/-1;display:flex;gap:14px;font-size:.7rem;color:var(--muted);margin-bottom:4px;flex-wrap:wrap;}
+.admin-group{margin-top:26px}
+.admin-group h3{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;}
+.admin-table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.82rem}
+.admin-table th{
+  text-align:left;color:var(--muted);font-weight:500;font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.1em;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.admin-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.admin-table tr:hover td{background:rgba(201,162,39,.03)}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid;}
+.badge.active{color:var(--green);border-color:rgba(53,196,106,.4);background:rgba(53,196,106,.08)}
+.badge.completed{color:#8ab4f8;border-color:rgba(138,180,248,.4);background:rgba(138,180,248,.08)}
+.badge.blocked{color:var(--orange);border-color:rgba(224,162,58,.4);background:rgba(224,162,58,.08)}
+.badge.cancelled{color:var(--muted);border-color:#444;background:rgba(255,255,255,.03);text-decoration:line-through}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.mini-btn{
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  border-radius:7px;padding:4px 8px;font-size:.68rem;cursor:pointer;transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--gold);color:var(--gold-soft)}
+.mini-btn.danger:hover{border-color:var(--red);color:var(--red)}
+
+@media (max-width:900px){
+  .about,.contact{grid-template-columns:1fr}
+  .nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:rgba(8,8,8,.98);flex-direction:column;align-items:flex-start;
+    padding:18px clamp(18px,4vw,48px);gap:16px;border-bottom:1px solid var(--line);
+  }
+  .nav.open{display:flex}
+  .menu-toggle{display:block}
+}
+@media (min-width:901px){.menu-toggle{display:none}}
+@media (max-width:520px){
+  .hero::after{display:none}
+  .booking-layout>div{padding:18px}
+  .admin-panel{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#inicio" class="brand" aria-label="Barber Studio, inicio">
+    <span class="brand-mark">BS</span>
+    <span class="brand-text">BARBER <em>STUDIO</em></span>
+  </a>
+  <nav class="nav" id="mainNav" aria-label="Navegación principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#reservar" class="nav-cta">Reservar</a>
+    <a href="#admin" class="nav-admin">Admin</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+</header>
+
+<main>
+  <section id="inicio" class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Barbería &amp; peluquería · Solo sábados</p>
+      <h1>El corte no se improvisa.<br><span>Se forja.</span></h1>
+      <p class="lead">Precisión, estilo y una navaja que respeta tu tiempo. Reserva tu sábado en tres clics, sin llamadas y sin esperas.</p>
+      <a href="#reservar" class="btn btn-gold">Reservar cita</a>
+    </div>
+  </section>
+
+  <section id="servicios" class="section">
+    <div class="section-head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Lo que sale del sillón</h2>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </section>
+
+  <section id="nosotros" class="section about">
+    <div class="about-copy">
+      <p class="eyebrow">La barbería</p>
+      <h2>Un sábado bien cortado</h2>
+      <p class="muted">Barber Studio nació de una idea simple: dedicar tiempo real a cada cliente. Sin prisa, sin colas, sin cortes de esquina. Solo sábados, cita previa y un sillón que se trabaja como se trabaja el acero: con calor, paciencia y buen pulso.</p>
+    </div>
+    <div class="about-stats">
+      <div><strong>+8</strong><span>años puliendo el oficio</span></div>
+      <div><strong>30'</strong><span>por cliente, sin prisa</span></div>
+      <div><strong>100%</strong><span>cita previa online</span></div>
+    </div>
+  </section>
+
+  <section id="horarios" class="section">
+    <p class="eyebrow">Horarios</p>
+    <h2>Solo sábados</h2>
+    <div class="hours-grid">
+      <div><span>Mañana</span><strong>10:00 — 14:00</strong></div>
+      <div><span>Tarde</span><strong>16:00 — 20:00</strong></div>
+    </div>
+    <p class="note">Cada cita ocupa una franja de 30 minutos. Elige tu hora en el calendario y el sistema la bloquea al instante para el resto de clientes.</p>
+  </section>
+
+  <section id="reservar" class="section booking">
+    <div class="section-head">
+      <p class="eyebrow">Reserva online</p>
+      <h2>Elige tu sábado</h2>
+      <p class="muted">Disponibilidad compartida en tiempo real. Verde libre, rojo ocupado.</p>
+      <div id="availabilityBanner" class="form-msg error" hidden></div>
+    </div>
+
+    <div class="booking-layout">
+      <div class="booking-calendar">
+        <h3>1. Sábado</h3>
+        <div class="saturdays" id="saturdays"></div>
+      </div>
+
+      <div class="booking-slots">
+        <h3>2. Hora</h3>
+        <div class="slot-legend">
+          <span><span class="dot green"></span>Libre</span>
+          <span><span class="dot red"></span>Ocupado</span>
+        </div>
+        <div class="slots" id="slots">
+          <p class="muted">Selecciona un sábado primero.</p>
+        </div>
+      </div>
+
+      <div class="booking-form-wrap">
+        <h3>3. Tus datos</h3>
+        <form id="bookingForm" class="booking-form" hidden novalidate>
+          <div class="selected-summary" id="selectedSummary"></div>
+          <label>Nombre y apellidos
+            <input type="text" id="bkName" autocomplete="name" required minlength="3" placeholder="Ej. Carlos Martínez">
+          </label>
+          <label>Teléfono
+            <input type="tel" id="bkPhone" autocomplete="tel" required placeholder="Ej. 612 345 678">
+          </label>
+          <label>Servicio
+            <select id="bkService" required></select>
+          </label>
+          <button type="submit" class="btn btn-gold btn-full" id="bkSubmit">Confirmar reserva</button>
+          <p class="form-msg" id="bkMsg" role="alert"></p>
+        </form>
+        <div class="confirmation" id="confirmation" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="section contact">
+    <div>
+      <p class="eyebrow">Contacto</p>
+      <h2>Hablemos</h2>
+      <p class="muted">¿Duda con tu cita, un cambio de última hora o un sábado completo? Escríbenos o llámanos.</p>
+    </div>
+    <div class="contact-card">
+      <p><span>Dirección</span><strong>Calle del Filo, 12</strong></p>
+      <p><span>Teléfono</span><strong><a href="tel:+34600000000">600 000 000</a></strong></p>
+      <p><span>Email</span><strong><a href="mailto:hola@barberstudio.es">hola@barberstudio.es</a></strong></p>
+      <p><span>Instagram</span><strong><a href="#" rel="noopener">@barberstudio</a></strong></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> Barber Studio</span>
+  <span>Solo sábados · Cita previa · Hecho con acero y paciencia</span>
+</footer>
+
+<div class="admin-overlay" id="adminOverlay" hidden>
+  <div class="admin-panel">
+    <button class="admin-close" id="adminClose" aria-label="Cerrar panel">✕</button>
+
+    <div id="adminGate">
+      <p class="eyebrow">Acceso privado</p>
+      <h2>Panel del dueño</h2>
+      <form id="adminLoginForm">
+        <label>Contraseña
+          <input type="password" id="adminPass" autocomplete="off" required>
+        </label>
+        <button class="btn btn-gold btn-full" type="submit">Entrar</button>
+        <p class="form-msg" id="adminMsg" role="alert"></p>
+      </form>
+    </div>
+
+    <div id="adminContent" hidden>
+      <div class="admin-head">
+        <div>
+          <p class="eyebrow">Reservas</p>
+          <h2>Panel del dueño</h2>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" id="adminRefresh">Actualizar</button>
+          <button class="btn btn-ghost" id="adminLogout">Salir</button>
+        </div>
+      </div>
+
+      <div class="admin-date-bar">
+        <label>Sábado
+          <select id="adminDateSelect"></select>
+        </label>
+      </div>
+
+      <p class="eyebrow" style="margin-bottom:8px">Horas del día</p>
+      <div class="admin-slot-grid" id="adminSlotGrid"></div>
+
+      <div id="adminBookings"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyLquUCTwXp4DWdvZfvVkIiJh2m3nKWOvBAIm7Ah1Dj_JEOvlsEsifCdkLFt-whG5bM/exec";
+
+const SERVICES = [
+  {
+    id: "clasico",
+    name: "Corte clásico",
+    desc: "Tijera, máquina y acabado a navaja. Un corte limpio que aguanta la semana.",
+    price: 15
+  },
+  {
+    id: "degradado",
+    name: "Degradado",
+    desc: "Transición trabajada al detalle, con línea marcada y máxima precisión.",
+    price: 18
+  },
+  {
+    id: "barba",
+    name: "Corte + barba",
+    desc: "Corte completo y arreglo de barba con perfilado, toalla caliente y aceite.",
+    price: 25
+  }
+];
+
+const SLOTS = [
+  "10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30",
+  "16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00"
+];
+
+const MAX_WEEKS = 10;
+
+const state = {
+  saturdays: [],
+  occupied: new Set(),
+  selectedDate: null,
+  selectedTime: null,
+  preselectService: null,
+  availabilityError: null,
+  adminPassword: null,
+  adminBookings: [],
+  adminDate: null
+};
+
+function $(id){ return document.getElementById(id); }
+
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function capitalize(text){
+  if(!text) return "";
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function formatDate(date){
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return y + "-" + m + "-" + d;
+}
+
+function formatLongDate(dateStr){
+  const d = new Date(dateStr + "T12:00:00");
+  return capitalize(d.toLocaleDateString("es-ES", {
+    weekday: "long", day: "numeric", month: "long"
+  }));
+}
+
+function getSaturdays(count){
+  const list = [];
+  const d = new Date();
+  d.setHours(0,0,0,0);
+  const diff = (6 - d.getDay() + 7) % 7;
+  d.setDate(d.getDate() + diff);
+  for(let i = 0; i < count; i++){
+    const date = formatDate(d);
+    list.push({
+      date: date,
+      day: d.getDate(),
+      month: d.toLocaleDateString("es-ES", {month:"short"}).replace(".",""),
+      fullLabel: capitalize(d.toLocaleDateString("es-ES", {
+        weekday:"long", day:"numeric", month:"long"
+      }))
+    });
+    d.setDate(d.getDate() + 7);
+  }
+  return list;
+}
+
+function isPast(date, time){
+  const now = new Date();
+  const today = formatDate(now);
+  if(date < today) return true;
+  if(date > today) return false;
+  const parts = time.split(":");
+  const h = Number(parts[0]);
+  const m = Number(parts[1]);
+  return now.getHours() > h || (now.getHours() === h && now.getMinutes() >= m);
+}
+
+function isDateFull(date){
+  return SLOTS.every(function(t){
+    return state.occupied.has(date + "_" + t) || isPast(date, t);
+  });
+}
+
+function isBackendConfigured(){
+  return API_URL && API_URL.indexOf("PEGA_AQUI") === -1;
+}
+
+async function api(payload){
+  const response = await fetch(API_URL, {
+    method: "POST",
+    redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  const text = await response.text();
+  let data;
+  try{
+    data = JSON.parse(text);
+  }catch(e){
+    throw new Error("Respuesta inválida del servidor. Revisa la implementación de Apps Script.");
+  }
+  if(!data.ok){
+    throw new Error(data.error || "Error del servidor.");
+  }
+  return data;
+}
+
+function renderServices(){
+  const grid = $("servicesGrid");
+  grid.innerHTML = SERVICES.map(function(service, index){
+    return '<article class="service-card">' +
+      '<div class="service-top">' +
+        '<span class="service-index">0' + (index + 1) + '</span>' +
+        '<span class="service-price">' + service.price + ' €</span>' +
+      '</div>' +
+      '<h3>' + escapeHtml(service.name) + '</h3>' +
+      '<p>' + escapeHtml(service.desc) + '</p>' +
+      '<button class="btn btn-outline" data-service="' + service.id + '">Reservar</button>' +
+    '</article>';
+  }).join("");
+
+  grid.querySelectorAll("[data-service]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      const found = SERVICES.find(function(s){ return s.id === btn.dataset.service; });
+      state.preselectService = found ? found.name : null;
+      $("reservar").scrollIntoView({behavior:"smooth"});
+      const select = $("bkService");
+      if(select && found) select.value = found.name;
+    });
+  });
+}
+
+async function refreshAvailability(){
+  try{
+    const data = await api({ action: "publicAvailability" });
+    const nextSet = new Set();
+    (data.occupied || []).forEach(function(o){
+      nextSet.add(o.date + "_" + o.time);
+    });
+    state.occupied = nextSet;
+    state.availabilityError = null;
+    $("availabilityBanner").hidden = true;
+  }catch(error){
+    state.availabilityError = error.message;
+    const banner = $("availabilityBanner");
+    banner.hidden = false;
+    banner.textContent = "No se pudo cargar la disponibilidad. " + error.message;
+  }
+  renderSaturdays();
+  if(state.selectedDate){
+    renderSlots(state.selectedDate);
+  }
+}
+
+function renderSaturdays(){
+  const wrap = $("saturdays");
+  const blocked = !!state.availabilityError;
+  wrap.innerHTML = state.saturdays.map(function(sat){
+    const full = blocked || isDateFull(sat.date);
+    const selected = state.selectedDate === sat.date;
+    let status = "Disponible";
+    if(blocked) status = "Sin conexión";
+    else if(full) status = "Completo";
+    return '<button class="sat-card' +
+      (selected ? " selected" : "") +
+      (full ? " full" : "") +
+      '" data-date="' + sat.date + '"' + (full ? " disabled" : "") + '>' +
+        '<span class="sat-day">' + sat.day + '</span>' +
+        '<span class="sat-month">' + sat.month + '</span>' +
+        '<span class="sat-status">' + status + '</span>' +
+    '</button>';
+  }).join("");
+
+  wrap.querySelectorAll(".sat-card:not(:disabled)").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.selectedDate = btn.dataset.date;
+      state.selectedTime = null;
+      $("confirmation").hidden = true;
+      $("bookingForm").hidden = true;
+      renderSaturdays();
+      renderSlots(state.selectedDate);
+    });
+  });
+}
+
+function renderSlots(date){
+  const wrap = $("slots");
+  if(!date){
+    wrap.innerHTML = '<p class="muted">Selecciona un sábado primero.</p>';
+    return;
+  }
+  if(state.availabilityError){
+    wrap.innerHTML = '<p class="form-msg error">Sin disponibilidad. Recarga la página cuando el backend esté configurado.</p>';
+    return;
+  }
+  wrap.innerHTML = SLOTS.map(function(time){
+    const occupied = state.occupied.has(date + "_" + time);
+    const past = isPast(date, time);
+    const available = !occupied && !past;
+    let cls = "past";
+    if(available) cls = "available";
+    else if(occupied) cls = "occupied";
+    return '<button class="slot ' + cls + '" data-time="' + time + '"' +
+      (available ? "" : " disabled") + '>' + time + '</button>';
+  }).join("");
+
+  wrap.querySelectorAll(".slot.available").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      selectSlot(btn.dataset.time);
+    });
+  });
+}
+
+function selectSlot(time){
+  state.selectedTime = time;
+  const date = state.selectedDate;
+  const sat = state.saturdays.find(function(s){ return s.date === date; });
+  const label = sat ? sat.fullLabel : date;
+
+  $("selectedSummary").innerHTML =
+    "<strong>" + escapeHtml(label) + "</strong> · <strong>" + time + "</strong>";
+
+  const form = $("bookingForm");
+  form.hidden = false;
+  $("confirmation").hidden = true;
+  $("bkMsg").textContent = "";
+  $("bkMsg").className = "form-msg";
+
+  if(state.preselectService){
+    $("bkService").value = state.preselectService;
+    state.preselectService = null;
+  }
+
+  document.querySelectorAll(".slot").forEach(function(btn){
+    btn.classList.toggle("selected", btn.dataset.time === time);
+  });
+
+  form.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+async function submitBooking(event){
+  event.preventDefault();
+  const btn = $("bkSubmit");
+
+  if(!state.selectedDate || !state.selectedTime){
+    showBookingMessage("Selecciona un sábado y una hora.", "error");
+    return;
+  }
+
+  const date = state.selectedDate;
+  const time = state.selectedTime;
+  const name = $("bkName").value.trim();
+  const phone = $("bkPhone").value.trim();
+  const service = $("bkService").value;
+
+  if(name.length < 3){
+    showBookingMessage("Escribe tu nombre y apellidos.", "error");
+    return;
+  }
+  if(!/^[+\d][\d\s().-]{6,}$/.test(phone)){
+    showBookingMessage("Introduce un teléfono válido.", "error");
+    return;
+  }
+  if(!service){
+    showBookingMessage("Elige un servicio.", "error");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Reservando…";
+  showBookingMessage("", "");
+
+  try{
+    const data = await api({
+      action: "book",
+      date: date,
+      time: time,
+      name: name,
+      phone: phone,
+      service: service
+    });
+
+    state.occupied.add(date + "_" + time);
+    renderSaturdays();
+    renderSlots(date);
+
+    const sat = state.saturdays.find(function(s){ return s.date === date; });
+    const label = sat ? sat.fullLabel : date;
+    const booking = data.booking;
+
+    $("bookingForm").hidden = true;
+    const confirmation = $("confirmation");
+    confirmation.hidden = false;
+    confirmation.innerHTML =
+      '<div class="conf-icon">✓</div>' +
+      '<h3>Reserva confirmada</h3>' +
+      '<p><strong>' + escapeHtml(booking.name) + '</strong>, te esperamos el <strong>' + escapeHtml(label) + '</strong> a las <strong>' + escapeHtml(booking.time) + '</strong>.</p>' +
+      '<p>Servicio: ' + escapeHtml(booking.service) + '</p>' +
+      '<p class="muted">Código de reserva: ' + escapeHtml(booking.id.slice(0, 8)) + '</p>' +
+      '<button class="btn btn-outline" id="newBookingBtn">Hacer otra reserva</button>';
+
+    $("newBookingBtn").addEventListener("click", resetBooking);
+    state.selectedTime = null;
+    $("bookingForm").reset();
+    await refreshAvailability();
+  }catch(error){
+    showBookingMessage(error.message, "error");
+    try{ await refreshAvailability(); }catch(e){}
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "Confirmar reserva";
+  }
+}
+
+function showBookingMessage(text, type){
+  const msg = $("bkMsg");
+  msg.textContent = text;
+  msg.className = "form-msg" + (type ? " " + type : "");
+}
+
+function resetBooking(){
+  state.selectedTime = null;
+  $("confirmation").hidden = true;
+  $("bookingForm").hidden = true;
+  $("bookingForm").reset();
+  $("bkMsg").textContent = "";
+  renderSlots(state.selectedDate);
+  document.querySelectorAll(".slot").forEach(function(btn){
+    btn.classList.remove("selected");
+  });
+}
+
+function handleHash(){
+  if(location.hash === "#admin"){
+    openAdmin();
+  }else{
+    closeAdmin();
+  }
+}
+
+function openAdmin(){
+  $("adminOverlay").hidden = false;
+  document.body.classList.add("admin-open");
+  // SIEMPRE pedir contraseña. No se guarda entre aperturas.
+  state.adminPassword = null;
+  state.adminBookings = [];
+  state.adminDate = null;
+  showGate();
+}
+
+function closeAdmin(){
+  $("adminOverlay").hidden = true;
+  document.body.classList.remove("admin-open");
+  state.adminPassword = null;
+  state.adminBookings = [];
+  state.adminDate = null;
+  $("adminPass").value = "";
+  $("adminMsg").textContent = "";
+  $("adminMsg").className = "form-msg";
+  if(location.hash === "#admin"){
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  refreshAvailability().catch(function(){});
+}
+
+function showGate(){
+  $("adminGate").hidden = false;
+  $("adminContent").hidden = true;
+  $("adminPass").value = "";
+  $("adminMsg").textContent = "";
+  $("adminMsg").className = "form-msg";
+  setTimeout(function(){ $("adminPass").focus(); }, 60);
+}
+
+async function adminLogin(password){
+  const data = await api({ action: "adminList", password: password });
+  state.adminPassword = password;
+  state.adminBookings = data.bookings;
+  $("adminGate").hidden = true;
+  $("adminContent").hidden = false;
+  await refreshAvailability();
+  renderAdmin();
+}
+
+async function loadAdminData(){
+  if(!state.adminPassword){
+    showGate();
+    return;
+  }
+  const data = await api({ action: "adminList", password: state.adminPassword });
+  state.adminBookings = data.bookings;
+  await refreshAvailability();
+  renderAdmin();
+}
+
+function renderAdmin(){
+  const bookings = state.adminBookings || [];
+  const bookedDates = bookings.map(function(b){ return b.date; });
+  const futureDates = state.saturdays.map(function(s){ return s.date; });
+  const allDates = Array.from(new Set(futureDates.concat(bookedDates))).sort();
+
+  const select = $("adminDateSelect");
+  const current = state.adminDate && allDates.indexOf(state.adminDate) !== -1
+    ? state.adminDate
+    : allDates[0];
+
+  select.innerHTML = allDates.map(function(date){
+    return '<option value="' + date + '"' + (date === current ? " selected" : "") + '>' +
+      escapeHtml(formatLongDate(date)) + '</option>';
+  }).join("");
+
+  state.adminDate = current;
+  renderAdminSlotGrid(current);
+  renderAdminBookings(bookings);
+}
+
+function renderAdminSlotGrid(date){
+  const wrap = $("adminSlotGrid");
+  if(!date){
+    wrap.innerHTML = "";
+    return;
+  }
+  const legend =
+    '<div class="admin-slot-legend">' +
+      '<span><span class="dot green"></span>Libre</span>' +
+      '<span><span class="dot red"></span>Ocupado</span>' +
+      '<span><span class="dot" style="background:var(--orange)"></span>Bloqueado</span>' +
+      '<span>· Toca una hora libre para bloquearla</span>' +
+    '</div>';
+
+  const cells = SLOTS.map(function(time){
+    const booking = state.adminBookings.find(function(b){
+      return b.date === date && b.time === time &&
+        ["active","completed","blocked"].indexOf(b.status) !== -1;
+    });
+    let cls = "free";
+    let label = time;
+    if(booking){
+      if(booking.status === "blocked"){
+        cls = "blocked";
+        label = time + " 🔒";
+      }else{
+        cls = "taken";
+        const firstName = booking.name.split(" ")[0] || "Ocupado";
+        label = time + " · " + firstName;
+      }
+    }
+    return '<button class="admin-slot ' + cls + '" data-time="' + time + '"' +
+      (cls === "taken" ? " disabled" : "") + '>' + escapeHtml(label) + '</button>';
+  }).join("");
+
+  wrap.innerHTML = legend + cells;
+
+  wrap.querySelectorAll(".admin-slot.free").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      blockSlot(date, btn.dataset.time);
+    });
+  });
+
+  wrap.querySelectorAll(".admin-slot.blocked").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      const booking = state.adminBookings.find(function(b){
+        return b.date === date && b.time === btn.dataset.time && b.status === "blocked";
+      });
+      if(booking) unblockSlot(booking.id);
+    });
+  });
+}
+
+function renderAdminBookings(bookings){
+  const wrap = $("adminBookings");
+  if(!bookings.length){
+    wrap.innerHTML = '<p class="muted" style="margin-top:24px">Todavía no hay reservas.</p>';
+    return;
+  }
+
+  const byDate = {};
+  bookings.forEach(function(b){
+    if(!byDate[b.date]) byDate[b.date] = [];
+    byDate[b.date].push(b);
+  });
+
+  const dates = Object.keys(byDate).sort();
+  wrap.innerHTML = dates.map(function(date){
+    const rows = byDate[date].slice().sort(function(a,b){
+      return a.time.localeCompare(b.time);
+    });
+    return '<div class="admin-group">' +
+      '<h3>' + escapeHtml(formatLongDate(date)) +
+        ' <span class="muted" style="font-family:var(--font-body);font-size:.72rem;font-weight:400">' +
+        rows.length + ' registro(s)</span></h3>' +
+      '<div class="admin-table-wrap"><table class="admin-table">' +
+        '<thead><tr><th>Hora</th><th>Cliente</th><th>Servicio</th><th>Estado</th><th>Acciones</th></tr></thead>' +
+        '<tbody>' + rows.map(adminRowHtml).join("") + '</tbody>' +
+      '</table></div>' +
+    '</div>';
+  }).join("");
+
+  wrap.querySelectorAll("[data-action]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      if(action === "cancel") adminCancel(id);
+      if(action === "complete") adminComplete(id);
+      if(action === "unblock") adminUnblock(id);
+    });
+  });
+}
+
+function adminRowHtml(booking){
+  const labels = {
+    active: "Activa",
+    completed: "Completada",
+    blocked: "Bloqueada",
+    cancelled: "Cancelada"
+  };
+  const statusLabel = labels[booking.status] || booking.status;
+  let actions = '<span class="muted">—</span>';
+
+  if(booking.status === "active"){
+    actions =
+      '<button class="mini-btn" data-action="complete" data-id="' + booking.id + '">Completar</button>' +
+      '<button class="mini-btn danger" data-action="cancel" data-id="' + booking.id + '">Cancelar</button>';
+  }else if(booking.status === "blocked"){
+    actions =
+      '<button class="mini-btn" data-action="unblock" data-id="' + booking.id + '">Desbloquear</button>';
+  }
+
+  const phoneClean = (booking.phone || "").replace(/[^\d+]/g, "");
+  const phoneHtml = booking.phone
+    ? '<br><a href="tel:' + phoneClean + '" style="color:var(--gold-soft);font-size:.76rem;text-decoration:none">' +
+      escapeHtml(booking.phone) + '</a>'
+    : "";
+
+  return '<tr>' +
+    '<td><strong>' + escapeHtml(booking.time) + '</strong></td>' +
+    '<td>' + escapeHtml(booking.name) + phoneHtml + '</td>' +
+    '<td>' + escapeHtml(booking.service) + '</td>' +
+    '<td><span class="badge ' + booking.status + '">' + statusLabel + '</span></td>' +
+    '<td><div class="row-actions">' + actions + '</div></td>' +
+  '</tr>';
+}
+
+async function runAdmin(payload){
+  if(!state.adminPassword){
+    showGate();
+    return false;
+  }
+  try{
+    await api(Object.assign({}, payload, { password: state.adminPassword }));
+    await loadAdminData();
+    return true;
+  }catch(error){
+    alert(error.message);
+    if(error.message.toLowerCase().indexOf("contraseña") !== -1){
+      state.adminPassword = null;
+      showGate();
+    }
+    return false;
+  }
+}
+
+function adminCancel(id){
+  if(!confirm("¿Cancelar esta reserva? La hora quedará libre para otro cliente.")) return;
+  runAdmin({ action: "adminCancel", id: id });
+}
+
+function adminComplete(id){
+  if(!confirm("¿Marcar esta cita como completada?")) return;
+  runAdmin({ action: "adminComplete", id: id });
+}
+
+function adminUnblock(id){
+  if(!confirm("¿Desbloquear esta hora?")) return;
+  runAdmin({ action: "adminUnblock", id: id });
+}
+
+function blockSlot(date, time){
+  runAdmin({ action: "adminBlock", date: date, time: time });
+}
+
+document.addEventListener("DOMContentLoaded", async function(){
+  $("year").textContent = new Date().getFullYear();
+
+  renderServices();
+
+  $("bkService").innerHTML = SERVICES.map(function(s){
+    return '<option value="' + escapeHtml(s.name) + '">' +
+      escapeHtml(s.name) + ' — ' + s.price + ' €</option>';
+  }).join("");
+
+  state.saturdays = getSaturdays(MAX_WEEKS);
+  renderSaturdays();
+
+  if(isBackendConfigured()){
+    await refreshAvailability();
+  }
+
+  $("bookingForm").addEventListener("submit", submitBooking);
+
+  $("menuToggle").addEventListener("click", function(){
+    const nav = $("mainNav");
+    const open = nav.classList.toggle("open");
+    $("menuToggle").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.querySelectorAll(".nav a").forEach(function(link){
+    link.addEventListener("click", function(){
+      $("mainNav").classList.remove("open");
+      $("menuToggle").setAttribute("aria-expanded", "false");
+    });
+  });
+
+  $("adminClose").addEventListener("click", closeAdmin);
+
+  $("adminLogout").addEventListener("click", closeAdmin);
+
+  $("adminLoginForm").addEventListener("submit", async function(event){
+    event.preventDefault();
+    const pass = $("adminPass").value;
+    const msg = $("adminMsg");
+    msg.textContent = "";
+    msg.className = "form-msg";
+    try{
+      await adminLogin(pass);
+    }catch(error){
+      msg.textContent = "Contraseña incorrecta.";
+      msg.className = "form-msg error";
+      $("adminPass").value = "";
+      $("adminPass").focus();
+    }
+  });
+  $("adminRefresh").addEventListener("click", function(){
+    loadAdminData().catch(function(error){ alert(error.message); });
+  });
+  $("adminDateSelect").addEventListener("change", function(event){
+    state.adminDate = event.target.value;
+    renderAdminSlotGrid(state.adminDate);
+  });
+
+  document.addEventListener("keydown", function(event){
+    if(event.key === "Escape" && !$("adminOverlay").hidden){
+      closeAdmin();
+    }
+  });
+
+  handleHash();
+  window.addEventListener("hashchange", handleHash);
+});
+</script>
+</body>
+</html>
