@@ -328,8 +328,8 @@ input:focus,select:focus{border-color:var(--gold)}
   <section id="inicio" class="hero">
     <div class="hero-inner">
       <p class="eyebrow">Barbería &amp; peluquería · Solo sábados</p>
-      <h1>El corte no se improvisa.<br><span>Se forja.</span></h1>
-      <p class="lead">Precisión, estilo y una navaja que respeta tu tiempo. Reserva tu sábado en tres clics, sin llamadas y sin esperas.</p>
+      <h1>La pasión marca el camino.<br><span>La disciplina define el resultado.</span></h1>
+      <p class="lead">Barbería, dedicación y precisión en cada corte.</p>
       <a href="#reservar" class="btn btn-gold">Reservar cita</a>
     </div>
   </section>
@@ -415,13 +415,11 @@ input:focus,select:focus{border-color:var(--gold)}
     <div>
       <p class="eyebrow">Contacto</p>
       <h2>Hablemos</h2>
-      <p class="muted">¿Duda con tu cita, un cambio de última hora o un sábado completo? Escríbenos o llámanos.</p>
+      <p class="muted">¿Duda con tu cita, un cambio de última hora o un sábado completo? Escríbeme por Instagram.</p>
     </div>
     <div class="contact-card">
-      <p><span>Dirección</span><strong>Calle del Filo, 12</strong></p>
-      <p><span>Teléfono</span><strong><a href="tel:+34600000000">600 000 000</a></strong></p>
-      <p><span>Email</span><strong><a href="mailto:hola@barberstudio.es">hola@barberstudio.es</a></strong></p>
-      <p><span>Instagram</span><strong><a href="#" rel="noopener">@barberstudio</a></strong></p>
+      <p><span>Ubicación</span><strong>Estación de trenes de Ermua</strong></p>
+      <p><span>Instagram</span><strong><a href="https://www.instagram.com/oierbarber_/" target="_blank" rel="noopener">@oierbarber_</a></strong></p>
     </div>
   </section>
 </main>
@@ -478,22 +476,16 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyLquUCTwXp4DWdvZfvVkIi
 
 const SERVICES = [
   {
-    id: "clasico",
-    name: "Corte clásico",
-    desc: "Tijera, máquina y acabado a navaja. Un corte limpio que aguanta la semana.",
-    price: 15
+    id: "corte",
+    name: "Corte",
+    desc: "Corte con tijera y máquina, con acabado limpio y perfilado.",
+    price: 6
   },
   {
-    id: "degradado",
-    name: "Degradado",
-    desc: "Transición trabajada al detalle, con línea marcada y máxima precisión.",
-    price: 18
-  },
-  {
-    id: "barba",
-    name: "Corte + barba",
-    desc: "Corte completo y arreglo de barba con perfilado, toalla caliente y aceite.",
-    price: 25
+    id: "corte_cejas",
+    name: "Corte y cejas",
+    desc: "Corte completo más arreglo y perfilado de cejas.",
+    price: 8
   }
 ];
 
@@ -502,7 +494,9 @@ const SLOTS = [
   "16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00"
 ];
 
-const MAX_WEEKS = 10;
+// Rango fijo de sábados: del 9 de enero de 2027 al 25 de diciembre de 2027.
+const DATE_RANGE_START = "2027-01-09";
+const DATE_RANGE_END = "2027-12-25";
 
 const state = {
   saturdays: [],
@@ -543,22 +537,23 @@ function formatLongDate(dateStr){
   }));
 }
 
-function getSaturdays(count){
+function getSaturdays(){
+  const start = new Date(DATE_RANGE_START + "T12:00:00");
+  const end = new Date(DATE_RANGE_END + "T12:00:00");
   const list = [];
-  const d = new Date();
-  d.setHours(0,0,0,0);
-  const diff = (6 - d.getDay() + 7) % 7;
-  d.setDate(d.getDate() + diff);
-  for(let i = 0; i < count; i++){
-    const date = formatDate(d);
-    list.push({
-      date: date,
-      day: d.getDate(),
-      month: d.toLocaleDateString("es-ES", {month:"short"}).replace(".",""),
-      fullLabel: capitalize(d.toLocaleDateString("es-ES", {
-        weekday:"long", day:"numeric", month:"long"
-      }))
-    });
+  const d = new Date(start);
+  while(d <= end){
+    if(d.getDay() === 6){
+      const date = formatDate(d);
+      list.push({
+        date: date,
+        day: d.getDate(),
+        month: d.toLocaleDateString("es-ES", {month:"short"}).replace(".",""),
+        fullLabel: capitalize(d.toLocaleDateString("es-ES", {
+          weekday:"long", day:"numeric", month:"long"
+        }))
+      });
+    }
     d.setDate(d.getDate() + 7);
   }
   return list;
@@ -841,7 +836,6 @@ function handleHash(){
 function openAdmin(){
   $("adminOverlay").hidden = false;
   document.body.classList.add("admin-open");
-  // SIEMPRE pedir contraseña. No se guarda entre aperturas.
   state.adminPassword = null;
   state.adminBookings = [];
   state.adminDate = null;
@@ -1089,7 +1083,7 @@ document.addEventListener("DOMContentLoaded", async function(){
       escapeHtml(s.name) + ' — ' + s.price + ' €</option>';
   }).join("");
 
-  state.saturdays = getSaturdays(MAX_WEEKS);
+  state.saturdays = getSaturdays();
   renderSaturdays();
 
   if(isBackendConfigured()){
