@@ -451,7 +451,8 @@ input:focus,select:focus{border-color:var(--gold)}
           <p class="eyebrow">Reservas</p>
           <h2>Panel del dueño</h2>
         </div>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="adminCleanCancelled">Limpiar canceladas</button>
           <button class="btn btn-ghost" id="adminRefresh">Actualizar</button>
           <button class="btn btn-ghost" id="adminLogout">Salir</button>
         </div>
@@ -494,7 +495,6 @@ const SLOTS = [
   "15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00"
 ];
 
-// Rango fijo de sábados: del 9 de enero de 2027 al 25 de diciembre de 2027.
 const DATE_RANGE_START = "2027-01-09";
 const DATE_RANGE_END = "2027-12-25";
 
@@ -889,9 +889,8 @@ async function loadAdminData(){
 
 function renderAdmin(){
   const bookings = state.adminBookings || [];
-  const bookedDates = bookings.map(function(b){ return b.date; });
-  const futureDates = state.saturdays.map(function(s){ return s.date; });
-  const allDates = Array.from(new Set(futureDates.concat(bookedDates))).sort();
+  const validDates = state.saturdays.map(function(s){ return s.date; });
+  const allDates = validDates.slice().sort();
 
   const select = $("adminDateSelect");
   const current = state.adminDate && allDates.indexOf(state.adminDate) !== -1
@@ -963,13 +962,16 @@ function renderAdminSlotGrid(date){
 
 function renderAdminBookings(bookings){
   const wrap = $("adminBookings");
-  if(!bookings.length){
+  const validDates = new Set(state.saturdays.map(function(s){ return s.date; }));
+  const visible = (bookings || []).filter(function(b){ return validDates.has(b.date); });
+
+  if(!visible.length){
     wrap.innerHTML = '<p class="muted" style="margin-top:24px">Todavía no hay reservas.</p>';
     return;
   }
 
   const byDate = {};
-  bookings.forEach(function(b){
+  visible.forEach(function(b){
     if(!byDate[b.date]) byDate[b.date] = [];
     byDate[b.date].push(b);
   });
@@ -997,6 +999,7 @@ function renderAdminBookings(bookings){
       if(action === "cancel") adminCancel(id);
       if(action === "complete") adminComplete(id);
       if(action === "unblock") adminUnblock(id);
+      if(action === "delete") adminDelete(id);
     });
   });
 }
@@ -1009,16 +1012,19 @@ function adminRowHtml(booking){
     cancelled: "Cancelada"
   };
   const statusLabel = labels[booking.status] || booking.status;
-  let actions = '<span class="muted">—</span>';
+  let actions = '';
 
   if(booking.status === "active"){
-    actions =
+    actions +=
       '<button class="mini-btn" data-action="complete" data-id="' + booking.id + '">Completar</button>' +
       '<button class="mini-btn danger" data-action="cancel" data-id="' + booking.id + '">Cancelar</button>';
   }else if(booking.status === "blocked"){
-    actions =
+    actions +=
       '<button class="mini-btn" data-action="unblock" data-id="' + booking.id + '">Desbloquear</button>';
   }
+
+  actions +=
+    '<button class="mini-btn danger" data-action="delete" data-id="' + booking.id + '">Borrar</button>';
 
   const phoneClean = (booking.phone || "").replace(/[^\d+]/g, "");
   const phoneHtml = booking.phone
@@ -1067,6 +1073,11 @@ function adminComplete(id){
 function adminUnblock(id){
   if(!confirm("¿Desbloquear esta hora?")) return;
   runAdmin({ action: "adminUnblock", id: id });
+}
+
+function adminDelete(id){
+  if(!confirm("¿Borrar este registro definitivamente?")) return;
+  runAdmin({ action: "adminDelete", id: id });
 }
 
 function blockSlot(date, time){
@@ -1123,6 +1134,12 @@ document.addEventListener("DOMContentLoaded", async function(){
       $("adminPass").focus();
     }
   });
+
+  $("adminCleanCancelled").addEventListener("click", function(){
+    if(!confirm("¿Borrar todos los registros cancelados?")) return;
+    runAdmin({ action: "adminDeleteCancelled" });
+  });
+
   $("adminRefresh").addEventListener("click", function(){
     loadAdminData().catch(function(error){ alert(error.message); });
   });
