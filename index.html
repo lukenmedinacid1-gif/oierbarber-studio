@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OIER BARBER — Barbería y peluquería · Solo sábados</title>
-<meta name="description" content="OIER BARBER. Corte y corte con cejas. Reserva tu sábado online.">
+<title>OIER BARBER STUDIO — Barbería y peluquería · Solo sábados</title>
+<meta name="description" content="OIER BARBER STUDIO. Corte y corte con cejas. Reserva tu sábado online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#080808;
@@ -24,6 +24,7 @@
   --radius:14px;
   --max:1120px;
   --font-head:'Playfair Display',Georgia,serif;
+  --font-logo:'Cinzel',Georgia,serif;
   --font-body:'Inter',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,14 +50,10 @@ button,input,select{font-family:inherit}
   background:rgba(8,8,8,.84);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
-.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--text);flex-shrink:0}
-.brand-mark{
-  width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);
-  color:var(--gold);font-family:var(--font-head);font-weight:700;letter-spacing:.05em;
-  border-radius:8px;background:linear-gradient(145deg,rgba(201,162,39,.14),transparent);
+.brand{
+  display:flex;gap:14px;align-items:center;text-decoration:none;
+  color:var(--text);flex-shrink:0;
 }
-.brand-text{font-family:var(--font-head);font-size:1.12rem;letter-spacing:.08em;white-space:nowrap}
-.brand-text em{color:var(--gold);font-style:normal}
 
 /* LOGO */
 .logo{
@@ -70,6 +67,23 @@ button,input,select{font-family:inherit}
   width: auto;
   object-fit: contain;
   display: block;
+}
+
+/* TEXTO DORADO ELEGANTE JUNTO AL LOGO */
+.brand-title{
+  font-family: var(--font-logo), Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #fff4c2 0%, #e8c96a 36%, #c9a227 68%, #8f6f16 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #e2c15c;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.85));
 }
 
 .nav{display:flex;gap:26px;align-items:center}
@@ -315,21 +329,30 @@ input:focus,select:focus{border-color:var(--gold)}
   .menu-toggle{display:block}
 }
 @media (min-width:901px){.menu-toggle{display:none}}
+@media (max-width:600px){
+  .brand{gap:10px;}
+  .logo img{height:44px;}
+  .brand-title{font-size:.95rem;letter-spacing:.06em;}
+}
+@media (max-width:420px){
+  .brand-title{font-size:.8rem;letter-spacing:.04em;}
+  .logo img{height:38px;}
+}
 @media (max-width:520px){
   .hero::after{display:none}
   .booking-layout>div{padding:18px}
   .admin-panel{padding:20px 16px}
-  .logo img{height:44px;}
 }
 </style>
 </head>
 <body>
 
 <header class="site-header">
-  <a href="#inicio" class="brand" aria-label="Oier Barber, inicio">
+  <a href="#inicio" class="brand" aria-label="Oier Barber Studio, inicio">
     <div class="logo">
-      <img src="./logo.png" alt="Oier Barber">
+      <img src="logo.png" alt="Oier Barber">
     </div>
+    <span class="brand-title">Oier Barber Studio</span>
   </a>
   <nav class="nav" id="mainNav" aria-label="Navegación principal">
     <a href="#servicios">Servicios</a>
@@ -363,7 +386,7 @@ input:focus,select:focus{border-color:var(--gold)}
     <div class="about-copy">
       <p class="eyebrow">La barbería</p>
       <h2>Un sábado bien cortado</h2>
-      <p class="muted">OIER BARBER nació de una idea simple: dedicar tiempo real a cada cliente. Sin prisa, sin colas, sin cortes de esquina. Solo sábados, cita previa y un sillón que se trabaja como se trabaja el acero: con calor, paciencia y buen pulso.</p>
+      <p class="muted">OIER BARBER STUDIO nació de una idea simple: dedicar tiempo real a cada cliente. Sin prisa, sin colas, sin cortes de esquina. Solo sábados, cita previa y un sillón que se trabaja como se trabaja el acero: con calor, paciencia y buen pulso.</p>
     </div>
     <div class="about-stats">
       <div><strong>+3</strong><span>años puliendo el oficio</span></div>
@@ -442,7 +465,7 @@ input:focus,select:focus{border-color:var(--gold)}
 </main>
 
 <footer class="site-footer">
-  <span>© <span id="year"></span> OIER BARBER</span>
+  <span>© <span id="year"></span> Oier Barber Studio</span>
   <span>Solo sábados · Cita previa · Hecho con acero y paciencia</span>
 </footer>
 
