@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BARBER STUDIO — Barbería y peluquería · Solo sábados</title>
-<meta name="description" content="Barber Studio. Cortes clásicos, degradados y arreglo de barba. Reserva tu sábado online.">
+<title>OIER BARBER — Barbería y peluquería · Solo sábados</title>
+<meta name="description" content="OIER BARBER. Corte y corte con cejas. Reserva tu sábado online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -57,6 +57,21 @@ button,input,select{font-family:inherit}
 }
 .brand-text{font-family:var(--font-head);font-size:1.12rem;letter-spacing:.08em;white-space:nowrap}
 .brand-text em{color:var(--gold);font-style:normal}
+
+/* LOGO */
+.logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.logo img{
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
 .nav{display:flex;gap:26px;align-items:center}
 .nav a{
   color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.04em;
@@ -304,15 +319,17 @@ input:focus,select:focus{border-color:var(--gold)}
   .hero::after{display:none}
   .booking-layout>div{padding:18px}
   .admin-panel{padding:20px 16px}
+  .logo img{height:44px;}
 }
 </style>
 </head>
 <body>
 
 <header class="site-header">
-  <a href="#inicio" class="brand" aria-label="Barber Studio, inicio">
-    <span class="brand-mark">BS</span>
-    <span class="brand-text">BARBER <em>STUDIO</em></span>
+  <a href="#inicio" class="brand" aria-label="Oier Barber, inicio">
+    <div class="logo">
+      <img src="logo.png" alt="Oier Barber">
+    </div>
   </a>
   <nav class="nav" id="mainNav" aria-label="Navegación principal">
     <a href="#servicios">Servicios</a>
@@ -346,7 +363,7 @@ input:focus,select:focus{border-color:var(--gold)}
     <div class="about-copy">
       <p class="eyebrow">La barbería</p>
       <h2>Un sábado bien cortado</h2>
-      <p class="muted">Barber Studio nació de una idea simple: dedicar tiempo real a cada cliente. Sin prisa, sin colas, sin cortes de esquina. Solo sábados, cita previa y un sillón que se trabaja como se trabaja el acero: con calor, paciencia y buen pulso.</p>
+      <p class="muted">OIER BARBER nació de una idea simple: dedicar tiempo real a cada cliente. Sin prisa, sin colas, sin cortes de esquina. Solo sábados, cita previa y un sillón que se trabaja como se trabaja el acero: con calor, paciencia y buen pulso.</p>
     </div>
     <div class="about-stats">
       <div><strong>+3</strong><span>años puliendo el oficio</span></div>
@@ -425,7 +442,7 @@ input:focus,select:focus{border-color:var(--gold)}
 </main>
 
 <footer class="site-footer">
-  <span>© <span id="year"></span> Barber Studio</span>
+  <span>© <span id="year"></span> OIER BARBER</span>
   <span>Solo sábados · Cita previa · Hecho con acero y paciencia</span>
 </footer>
 
